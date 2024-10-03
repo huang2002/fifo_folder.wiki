@@ -94,12 +94,18 @@ Subclasses must implement the following methods:
 **Arguments**:
 
 - `sort_reverse` _bool, optional_ - Whether to sort items in descending order. (Default: `True`)
+- `filter_function` _FIFOFilter[FIFOItem[DataType, KeyType]] | None, optional_ - If a function is provided, it will be used to filter the items
+  returned by `_get_data()`. The function should return `True` for
+  items to keep and `False` for items to ignore. (Default: `None`)
   
 
 **Attributes**:
 
 - `sort_reverse` _bool_ - Whether to sort items in decending order.
 - `items` _list[FIFOItem[DataType, KeyType]]_ - Items to manage, sorted in ascending order.
+- `filter_function` _FIFOFilter[FIFOItem[DataType, KeyType]] | None_ - If a function is provided, it will be used to filter the items
+  returned by `_get_data()`. The function should return `True` for
+  items to keep and `False` for items to ignore.
 
 <a id="FIFOManager.FIFOManager._get_data"></a>
 
@@ -153,7 +159,7 @@ Remove specific item.
 def load_items() -> Self
 ```
 
-Load all data to manage (without invoking `self.manage()`).
+Load the items to manage. (Won't automatically invoke `self.manage()`.)
 
 <a id="FIFOManager.FIFOManager.add"></a>
 
