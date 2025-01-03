@@ -16,6 +16,7 @@ Item data for use in [FIFOFolder](#fifofolder-objects).
 
 - `path` _str_ - Absolute path to the file.
 - `birthtime` _float_ - The birth time of the file.
+- `ctime` _float_ - The creation time of the file.
 - `mtime` _float_ - The last modification time of the file.
 - `atime` _float_ - The last access time of the file.
 - `size` _int_ - The size of the file in bytes.
@@ -35,7 +36,7 @@ This manages files in specific folder based on queue-like principles.
 **Arguments**:
 
 - `base_path` _os.PathLike | str_ - Path to the folder to manage.
-- `sort_key` _FileSortKey, optional_ - Key to sort files by. (Default: `"birthtime"`)
+- `sort_key` _FileSortKey, optional_ - Key to sort files by. (Default: `"ctime"`)
 - `count_limit` _int | float, optional_ - Limit of files to keep. (Default: `inf`)
 - `total_size_limit` _int | float, optional_ - Limit of total bytes of files to keep. (Default: `inf`)
 - `sort_key_limit` _FileKey | None, optional_ - Keep files whose keys are greater than or equal to this limit.
